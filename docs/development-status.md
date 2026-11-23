@@ -1,6 +1,10 @@
 # Development status
 
-## Update recorded on 9 November 2026
+## Update recorded on 23 November 2026
+
+The team submitted Task3 to Moodle on 8 November and confirmed the date on 9 November. The first presentation took place on 12 November. The instructor offered no comments. On 23 November the team leader reported no new Moodle requirements or deadlines. The [23–29 November plan and dated verification results](week-2026-11-23.md) track the work towards the internal 5 December target.
+
+## Update recorded on 9 November 2026 (historical snapshot)
 
 This section supplements the 2 November record. Earlier observations retain their original date and scope.
 

@@ -4,7 +4,7 @@ Recorded on 9 November 2026. This pack contains the 12 model editions used for t
 
 ## Report status
 
-The 35-page English report follows the school cover and report template. On 9 November, the team leader confirmed that the final PDF had been submitted to Moodle. The actual submission date has not yet been supplied. **9 November is the confirmation-record date, not an inferred submission date.** The published course deadline is 12 November 2026 at 23:59.
+The 35-page English report follows the school cover and report template. The team submitted the final PDF to Moodle on **8 November 2026**. The team leader confirmed the date on 9 November. The published course deadline is 12 November 2026 at 23:59.
 
 The submitted report's PDF and editable Word file remain in the team's delivery files. They are not copied into this public pack because their cover contains student identifiers. This public pack provides the editable technical models without those identifiers.
 

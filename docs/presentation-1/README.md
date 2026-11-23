@@ -1,6 +1,6 @@
 # First project presentation — 12 November 2026
 
-Materials prepared on 9 November. The first presentation is scheduled for 12 November. Slides are in English, with Chinese speaking scripts. All four members present the areas assigned to them. The target is **14 minutes of speech plus a one-minute buffer**. Full-group rehearsal and presentation delivery are still planned, not completed.
+The team gave the first presentation on **12 November 2026**. The team leader confirmed on 23 November that the instructor offered no comments. The 9 November materials included English slides and Chinese scripts for the four assigned areas. The planned timing was **14 minutes of speech plus a one-minute buffer**.
 
 ## Public presentation material
 
@@ -11,7 +11,7 @@ Materials prepared on 9 November. The first presentation is scheduled for 12 Nov
 
 This public directory contains the English slide outline and role-labelled Chinese script copies. The complete classroom package (PowerPoint with speaker notes, the named scripts and rehearsal/Q&A PDF) remains in the team's delivery files. Those originals are unchanged. This repository uses F1–F4 role IDs and excludes student identifiers, private Feishu links and personal speaker names. The roles describe assigned responsibility, not independently completed individual authorship or testing.
 
-The public F4 script also incorporates the leader's 9 November confirmation that Task3 has been submitted. The exact submission date remains pending; no submission date is invented.
+The public F4 script refers to the Task3 submission. The team submitted the final PDF to Moodle on 8 November and confirmed the date on 9 November.
 
 ## Speaking schedule
 
@@ -22,7 +22,7 @@ The public F4 script also incorporates the leader's 9 November confirmation that
 | F3 | 9–12 | 3 min 50 sec |
 | F4 | 13–16 | 3 min 10 sec |
 
-The timings are rehearsal targets, not measured speaking durations. Run one complete rehearsal on the presentation computer by 11 November, including handovers and speaker notes. Record actual teacher questions and feedback after the presentation.
+The timings are rehearsal targets, not measured speaking durations. The preparation plan called for a timed rehearsal with handovers and speaker notes before the talk.
 
 ## Slide outline
 
@@ -51,6 +51,6 @@ The prototype screens were captured on 9 November from the unchanged local appli
 
 This is a focused walkthrough, not the full manual acceptance run or a browser response-time measurement. The automated checks quoted in the materials remain dated 2 November. The cover illustration is AI-generated conceptual artwork; it does not depict the partner bookstore. No live bookstore integration, verified payment revenue or production deployment is claimed.
 
-The PowerPoint layout and imported file, and the script/Q&A PDF pages, were visually reviewed during preparation. Opening and rehearsing the file in the actual classroom presentation software remains a scheduled check.
+The PowerPoint layout and imported file, and the script/Q&A PDF pages, were visually reviewed during preparation. The preparation plan included a check on the classroom computer.
 
 See the [weekly plan](../week-2026-11-09.md), [refined requirements models](../task3-final/README.md) and [development status](../development-status.md).

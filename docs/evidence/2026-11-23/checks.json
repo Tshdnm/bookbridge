@@ -1,0 +1,237 @@
+{
+  "applicationCommit": "ac252c8c85899516e55b01ef5a95de9b3bfabe71",
+  "service": {
+    "startedAt": "2026-11-23T19:03:09+08:00",
+    "finishedAt": "2026-11-23T19:03:11+08:00",
+    "executor": "assistant-operated local verification",
+    "environment": {
+      "os": "Windows-11-10.0.26200-SP0",
+      "python": "3.12.3",
+      "flask": "3.1.3",
+      "sqlite": "3.45.3",
+      "driver": "Flask test client",
+      "database": "Separate newly seeded temporary SQLite databases for suite cases and the independent combined workflow"
+    },
+    "sourceSha256": {
+      "bookbridge/__init__.py": "ecfc3c2d1d9574e498a75159c923e1905266f2b45011b7362131218a81812883",
+      "bookbridge/db.py": "cdd235bf64235c6137007b47b89e70c8968f144373963002ccd32f14947260d3",
+      "bookbridge/seed.py": "57c85f5601d924a88da58d38210e87fefe9046bcfdbc519380e43985e7d983ad",
+      "bookbridge/schema.sql": "1d916f0607e8bbd97216d40f517125cff859ea3a98601fe42905b8bdc4cc0d7c",
+      "tests/test_acceptance.py": "6232c74d73bcb37741f46b084d48c1c218dda3dedfef2ab20e95ead086141ed4"
+    },
+    "suite": {
+      "run": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": true
+    },
+    "assertions": [
+      {
+        "check": "Opening stock for The Quiet Bookshop",
+        "expected": 5,
+        "actual": 5,
+        "passed": true
+      },
+      {
+        "check": "Receive 3 against 5 available",
+        "expected": 8,
+        "actual": 8,
+        "passed": true
+      },
+      {
+        "check": "One successful receipt in the ledger after valid and invalid receipts",
+        "expected": [
+          [
+            3,
+            "staff1"
+          ]
+        ],
+        "actual": [
+          [
+            3,
+            "staff1"
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "check": "Rejected zero receipt preserves quantity",
+        "expected": 8,
+        "actual": 8,
+        "passed": true
+      },
+      {
+        "check": "Two customers reserve two and one copies",
+        "expected": 5,
+        "actual": 5,
+        "passed": true
+      },
+      {
+        "check": "Customer B sees only their own reservation",
+        "expected": [
+          2
+        ],
+        "actual": [
+          2
+        ],
+        "passed": true
+      },
+      {
+        "check": "Unlisted book missing from customer catalogue",
+        "expected": false,
+        "actual": false,
+        "passed": true
+      },
+      {
+        "check": "Cancelling after unlisting restores one copy",
+        "expected": 6,
+        "actual": 6,
+        "passed": true
+      },
+      {
+        "check": "Staff sees business-rule error on collecting cancelled reservation",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "check": "Collection leaves inventory at 6",
+        "expected": 6,
+        "actual": 6,
+        "passed": true
+      },
+      {
+        "check": "Staff totals use original price for the two completed copies",
+        "expected": {
+          "count": 1,
+          "completed_quantity": 2,
+          "amount_cents": 6000
+        },
+        "actual": {
+          "amount_cents": 6000,
+          "completed_quantity": 2,
+          "count": 1
+        },
+        "passed": true
+      },
+      {
+        "check": "New reservation after relisting uses updated price and reduces stock once",
+        "expected": [
+          5550,
+          5550,
+          5
+        ],
+        "actual": [
+          5550,
+          5550,
+          5
+        ],
+        "passed": true
+      },
+      {
+        "check": "The new pending reservation leaves completed totals unchanged",
+        "expected": {
+          "count": 1,
+          "completed_quantity": 2,
+          "amount_cents": 6000
+        },
+        "actual": {
+          "amount_cents": 6000,
+          "completed_quantity": 2,
+          "count": 1
+        },
+        "passed": true
+      }
+    ]
+  },
+  "browser": {
+    "startedAt": "2026-11-23T11:07:33.411Z",
+    "finishedAt": "2026-11-23T11:07:42.118Z",
+    "operator": "Automated Playwright driver, sequential, one tab",
+    "engine": "Google Chrome 157.0.8103.79",
+    "os": "Windows 11",
+    "viewport": "1440x960",
+    "headless": true,
+    "data": "20 seeded titles, 98 artificial cancelled reservations on a different title for customer B, two customer A reservations created in the browser",
+    "initial": {
+      "books": 20,
+      "reservations": 98
+    },
+    "timings": [
+      {
+        "action": "Initial shelf, 20 titles",
+        "ms": 422.6,
+        "within3000ms": true
+      },
+      {
+        "action": "Submit 3 received copies, 5→8",
+        "ms": 153.2,
+        "within3000ms": true
+      },
+      {
+        "action": "Search with no results",
+        "ms": 91.3,
+        "within3000ms": true
+      },
+      {
+        "action": "Title search shows matching book",
+        "ms": 95.2,
+        "within3000ms": true
+      },
+      {
+        "action": "Create reservation A (2 × 30)",
+        "ms": 165.1,
+        "within3000ms": true
+      },
+      {
+        "action": "Cancel and show cancelled status",
+        "ms": 93.2,
+        "within3000ms": true
+      },
+      {
+        "action": "Create reservation B (2 × 30)",
+        "ms": 98.7,
+        "within3000ms": true
+      },
+      {
+        "action": "Filter 100 reservations for pending",
+        "ms": 94.5,
+        "within3000ms": true
+      },
+      {
+        "action": "Confirm collection of previously unlisted book",
+        "ms": 92.5,
+        "within3000ms": true
+      },
+      {
+        "action": "Query completed reservations",
+        "ms": 67.6,
+        "within3000ms": true
+      },
+      {
+        "action": "Open staff completed totals",
+        "ms": 74.1,
+        "within3000ms": true
+      }
+    ],
+    "consoleErrors": [],
+    "completedReservation": {
+      "title": "The Quiet Bookshop",
+      "quantity": 2,
+      "savedUnitPrice": 30,
+      "currentCataloguePrice": 42,
+      "amount": 60,
+      "stock": 6,
+      "listing": "Unlisted",
+      "cancelledReservations": 99,
+      "completedReservations": 1
+    },
+    "afterRefresh": "Staff role, unlisted catalogue item, final stock 6, totals 1/2/60.00.",
+    "afterRestart": {
+      "books": 20,
+      "reservations": 100
+    },
+    "timingScope": "One observation for each named browser action on the local fixture."
+  }
+}
