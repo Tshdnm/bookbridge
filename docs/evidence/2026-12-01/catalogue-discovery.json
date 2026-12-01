@@ -1,0 +1,75 @@
+{
+  "started": "2026-12-01T11:53:36.332Z",
+  "operator": "automated, separate shopper and staff browser sessions",
+  "checks": [
+    {
+      "scenario": "new titles and zero-stock item",
+      "catalogue": 22,
+      "initialStock": 0,
+      "zeroStockMessage": "This title is currently unavailable for reservation."
+    },
+    {
+      "scenario": "stock receipt",
+      "fractionalReceipt": {
+        "stepMismatch": true,
+        "message": "请输入有效值。两个最接近的有效值分别为1和2。"
+      },
+      "acceptedQuantity": 4,
+      "finalStock": 4
+    },
+    {
+      "scenario": "title/author search & category and sorting",
+      "partialAuthor": "Harbourfield",
+      "category": "Fiction",
+      "titles": [
+        "Harbour Lamps",
+        "Harbour Lines"
+      ],
+      "ascending": [
+        "16.25 units",
+        "19.75 units"
+      ],
+      "descending": [
+        "19.75 units",
+        "16.25 units"
+      ],
+      "alternateCategory": "Travel",
+      "resultCount": 0
+    },
+    {
+      "scenario": "invalid reservation quantities",
+      "rejected": [
+        {
+          "input": "0",
+          "blocked": true,
+          "message": "值必须大于或等于 1。"
+        },
+        {
+          "input": "5",
+          "blocked": true,
+          "message": "值必须小于或等于 4。"
+        }
+      ],
+      "reservationsAfter": 0,
+      "stockAfter": 4
+    },
+    {
+      "scenario": "unlisting with open shopper details and one pending reservation",
+      "duplicateAttemptMessage": "This book is no longer listed for new reservations.",
+      "searchCountAfterUnlisting": 0,
+      "count": 1,
+      "originalReservation": "BB-2A133F7C4E6D",
+      "savedAmount": "19.75",
+      "stock": 3
+    }
+  ],
+  "pageErrors": [],
+  "environment": {
+    "chrome": "158.0.8127.37",
+    "os": "Windows_NT 10.0.26200",
+    "viewport": "1440×960",
+    "sample": "20 initial fictional titles, 0 reservations"
+  },
+  "result": "passed",
+  "finished": "2026-12-01T11:53:39.875Z"
+}

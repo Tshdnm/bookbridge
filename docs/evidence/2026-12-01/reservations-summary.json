@@ -1,0 +1,114 @@
+{
+  "startedUTC": "2026-12-01T11:53:47.976Z",
+  "module": "F3/F4",
+  "book": "The Quiet Bookshop",
+  "method": "Automated local browser with a new temporary SQLite database and normal prototype UI",
+  "timeline": [
+    {
+      "after": "fresh sample",
+      "stock": 5
+    },
+    {
+      "after": "A reserved two copies at 30.00",
+      "stock": 3
+    },
+    {
+      "after": "B reserved one copy",
+      "stock": 2
+    },
+    {
+      "after": "B reserved two copies",
+      "stock": 0
+    },
+    {
+      "after": "B chose Keep unchanged in cancel dialog",
+      "stock": 0
+    },
+    {
+      "after": "B confirmed cancellation of one copy",
+      "stock": 1
+    },
+    {
+      "after": "B reserved the restored copy",
+      "stock": 0
+    },
+    {
+      "after": "staff kept A reservation unchanged",
+      "stock": 0
+    },
+    {
+      "after": "staff confirmed two collections",
+      "stock": 0
+    }
+  ],
+  "reservations": [
+    {
+      "who": "A",
+      "ref": "BB-30B39E23B807",
+      "qty": 2,
+      "price": "30.00",
+      "amount": "60.00"
+    },
+    {
+      "who": "B",
+      "ref": "BB-AB4D4F6C79D4",
+      "qty": 1,
+      "price": "36.75",
+      "amount": "36.75"
+    },
+    {
+      "who": "B",
+      "ref": "BB-746896EFD964",
+      "qty": 2,
+      "price": "36.75",
+      "amount": "73.50"
+    },
+    {
+      "who": "B",
+      "ref": "BB-996DD1706985",
+      "qty": 1,
+      "price": "36.75",
+      "amount": "36.75"
+    }
+  ],
+  "customerViews": {
+    "customer1": [
+      "BB-30B39E23B807"
+    ],
+    "customer2": [
+      "BB-746896EFD964",
+      "BB-996DD1706985",
+      "BB-AB4D4F6C79D4"
+    ]
+  },
+  "staffFilters": {
+    "Completed": [
+      "BB-30B39E23B807",
+      "BB-996DD1706985"
+    ],
+    "Pending collection": [
+      "BB-746896EFD964"
+    ],
+    "Cancelled": [
+      "BB-AB4D4F6C79D4"
+    ]
+  },
+  "errors": [],
+  "browser": "Chrome 158.0.8127.37",
+  "staffView": [
+    "BB-996DD1706985\n\nThe Quiet Bookshop\n\n1 copy · 36.75 units each\n\nCustomer: Demo customer B / 演示顾客乙\n\nReserved Dec 1, 2026, 7:53 PM\n\n36.75 units\nSaved reservation amount\nCompleted",
+    "BB-746896EFD964\n\nThe Quiet Bookshop\n\n2 copies · 36.75 units each\n\nCustomer: Demo customer B / 演示顾客乙\n\nReserved Dec 1, 2026, 7:53 PM\n\n73.50 units\nSaved reservation amount\nPending collection\nConfirm collection",
+    "BB-AB4D4F6C79D4\n\nThe Quiet Bookshop\n\n1 copy · 36.75 units each\n\nCustomer: Demo customer B / 演示顾客乙\n\nReserved Dec 1, 2026, 7:53 PM\n\n36.75 units\nSaved reservation amount\nCancelled",
+    "BB-30B39E23B807\n\nThe Quiet Bookshop\n\n2 copies · 30.00 units each\n\nCustomer: Demo customer A / 演示顾客甲\n\nReserved Dec 1, 2026, 7:53 PM\n\n60.00 units\nSaved reservation amount\nCompleted"
+  ],
+  "summary": {
+    "completed": 2,
+    "copies": 3,
+    "amount": "96.75",
+    "calculation": "2 × 30.00 + 1 × 36.75",
+    "currentPrice": "36.75",
+    "finalStock": 0
+  },
+  "result": "passed",
+  "finishedUTC": "2026-12-01T11:53:51.214Z"
+}

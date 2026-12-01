@@ -1,0 +1,83 @@
+{
+  "startedUTC": "2026-12-01T11:51:52.666Z",
+  "finishedUTC": "2026-12-01T11:51:57.768Z",
+  "browser": "Google Chrome 158.0.8127.37",
+  "operator": "Automated Playwright driver, sequential, one tab",
+  "data": "20 seeded titles, 98 artificial cancelled reservations on a different title for customer B, two customer A reservations created in the browser",
+  "timings": [
+    {
+      "action": "Initial shelf, 20 titles",
+      "ms": 327,
+      "within3000ms": true
+    },
+    {
+      "action": "Submit 3 received copies, 5→8",
+      "ms": 90.4,
+      "within3000ms": true
+    },
+    {
+      "action": "Search with no results",
+      "ms": 74.7,
+      "within3000ms": true
+    },
+    {
+      "action": "Title search shows matching book",
+      "ms": 91.8,
+      "within3000ms": true
+    },
+    {
+      "action": "Create reservation A (2 × 30)",
+      "ms": 87.3,
+      "within3000ms": true
+    },
+    {
+      "action": "Cancel and show cancelled status",
+      "ms": 79.2,
+      "within3000ms": true
+    },
+    {
+      "action": "Create reservation B (2 × 30)",
+      "ms": 69.8,
+      "within3000ms": true
+    },
+    {
+      "action": "Filter 100 reservations for pending",
+      "ms": 63.1,
+      "within3000ms": true
+    },
+    {
+      "action": "Confirm collection of previously unlisted book",
+      "ms": 79,
+      "within3000ms": true
+    },
+    {
+      "action": "Query completed reservations",
+      "ms": 33.1,
+      "within3000ms": true
+    },
+    {
+      "action": "Open staff completed totals",
+      "ms": 66.1,
+      "within3000ms": true
+    }
+  ],
+  "completedReservation": {
+    "title": "The Quiet Bookshop",
+    "quantity": 2,
+    "savedUnitPrice": 30,
+    "currentCataloguePrice": 42,
+    "amount": 60,
+    "stock": 6,
+    "listing": "Unlisted",
+    "cancelledReservations": 99,
+    "completedReservations": 1
+  },
+  "afterRefresh": "Staff role, unlisted catalogue item, final stock 6, totals 1/2/60.00.",
+  "afterRestart": {
+    "books": 20,
+    "reservations": 100
+  },
+  "result": "passed functional checks",
+  "timingResult": "all observed samples at or below 3000 ms",
+  "consoleErrors": []
+}
