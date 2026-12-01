@@ -1,5 +1,9 @@
 # Development status
 
+## Update recorded on 1 December 2026
+
+The ten automated tests passed. Chrome checks covered all four modules, including conservation of stock during cancellation and collection, visibility of reservations to customers and staff, and persistence after restarting the application with 100 reservations. The [four-module review](review-2026-12-01.md) records the original team assignments, the execution method and the observed results, with links to the three evidence files.
+
 ## Update recorded on 23 November 2026
 
 The team submitted Task3 to Moodle on 8 November and confirmed the date on 9 November. The first presentation took place on 12 November. The instructor offered no comments. On 23 November the team leader reported no new Moodle requirements or deadlines. The [23–29 November plan and dated verification results](week-2026-11-23.md) track the work towards the internal 5 December target.

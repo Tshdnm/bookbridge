@@ -1,87 +1,70 @@
 # BookBridge
 
-A simple online book browsing and reservation system for a local bookstore.
-
-BookBridge is D2-Team7's local Software Engineering course prototype. This implementation follows the submitted Task2 user requirements: one store, sample records, predefined customer/staff identities, and in-store collection. It uses Flask and SQLite.
-
-## Project status, 23 November 2026
-
-The team submitted the 35-page Task3 report to Moodle on 8 November and confirmed the date on 9 November. The team delivered the first presentation on 12 November. The instructor offered no comments. On 23 November the team leader reported no new Moodle requirements or deadlines for Task4, the second presentation or final submission.
-
-- [Requirements baseline](docs/requirements-baseline.md)
-- [This week's acceptance checks and owners](docs/week-2026-11-23.md)
-- [9–15 November plan](docs/week-2026-11-09.md)
-- [Refined Task3 models used for the final report](docs/task3-final/README.md)
-- [First-presentation outline, scripts and speaking schedule](docs/presentation-1/README.md)
-- [Actual review evidence and remaining checks](docs/development-status.md)
-- [Previous 2–8 November plan](docs/week-2026-11-02.md)
-
-The 23–29 November plan covers the four functional modules, browser response times and persistence after restart. The report and presentation materials were prepared with AI assistance.
-
-Task3's published deadline is **12 November 2026 at 23:59**. The team aims to have the local project ready by **5 December 2026**. Optional online hosting is a later experiment.
+BookBridge helps customers find books at a local bookstore and reserve copies for in-store collection. Staff can receive stock, manage listings, confirm collections and see how many books customers have collected. D2-Team7 built this Flask and SQLite prototype for Software Engineering using fictional books and predefined customer and staff identities.
 
 ## Run locally
 
-Python 3.9 or later is required. From this directory on Windows:
+Use Python 3.9 or later. Download and extract the repository, or clone it with Git. From the folder containing `run.py`, run the commands for your system.
+
+**Windows · PowerShell**
 
 ```powershell
 py -3 -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python run.py
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe run.py
 ```
 
-Open http://127.0.0.1:5000 in your browser. The first start creates `instance/bookbridge.sqlite`, seeds 20 invented book titles, and stores a local session secret. Later starts preserve the data. Keep `instance/` out of Git. Stop the server with Ctrl+C.
+**macOS or Linux**
 
-On macOS/Linux use `python3 -m venv .venv`, then `.venv/bin/python` instead of the Windows executable paths.
-
-## Try the main workflow
-
-1. Use Demo customer A and find **The Quiet Bookshop** (initial stock 5, unit price 30.00).
-2. Reserve 2 copies. The reservation amount is 60.00 and available stock becomes 3.
-3. Switch to Demo staff and confirm collection in Staff reservations. Stock stays 3.
-4. View Catalogue & summary: completed copies 2, completed reservation amount 60.00.
-5. For a separate cancellation example, create another pending reservation as a customer and cancel it. Its stock is restored once.
-
-Predefined identities are a deliberate classroom demonstration feature. They are not production authentication. The application listens only on localhost. It does not process payment, delivery or real customer details, and does not synchronize with a live bookstore database.
-
-## Requirements and ownership
-
-| Area | Requirement IDs | Functional owner |
-| --- | --- | --- |
-| Catalogue, listing and stock receipts | FR-01, FR-02 | F1 owner |
-| Browse, details, search, category and price order | FR-03 | F2 owner |
-| Reservation, cancellation and collection | FR-04, FR-05, FR-06 | F3 owner (team coordinator) |
-| Personal/staff queries and completed totals | FR-07, FR-08, FR-09 | F4 owner |
-
-These are planned team responsibilities, not a claim that each member authored or verified the initial implementation. The initial prototype was prepared with AI assistance and should be reviewed and demonstrated by its functional owners.
-
-## Business rules
-
-- One reservation contains one title and a positive whole-number quantity.
-- Creating a reservation saves the price and reduces available stock atomically.
-- Only its customer can cancel a pending reservation. Cancellation restores stock once.
-- Only staff can confirm collection. Completion does not deduct stock again.
-- Completed and Cancelled are terminal states. Further cancellation/collection actions are rejected clearly and have no additional effect.
-- Unlisting preserves existing records while blocking new reservations.
-- Summary amounts describe completed BookBridge reservations, not verified payment revenue.
-- Repeated submission with the same request key does not create a second reservation.
-
-## Check the implementation
-
-```powershell
-.venv\Scripts\python -m unittest discover -s tests -v
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python run.py
 ```
 
-Tests use isolated temporary databases, leaving demonstration data untouched. The ten automated tests cover the nine acceptance scenarios' API rules, with an additional CSRF/stock check. The capacity test exercises 20 titles and 100 reservations with one operator. Its timing measurement is an API check; it is not a full browser response-time or classroom acceptance result.
+Open [BookBridge on this computer](http://127.0.0.1:5000) and keep the terminal open. The first run creates a local database with 20 sample titles. Later runs reuse that database. Press Ctrl+C in the terminal to stop the server.
 
-See [development status](docs/development-status.md) for evidence and remaining team work.
+## Try a reservation
+
+On a fresh sample database, use **Demo customer A** to find *The Quiet Bookshop*. The starting stock is 5 and the price is 30.00 per copy.
+
+1. Reserve 2 copies. Open **My reservations** and check the amount of 60.00. The catalogue now shows 3 available.
+2. Switch to **Demo staff**, open **Staff reservations** and confirm collection. Stock stays at 3 because the copies were set aside at reservation time.
+3. Open **Catalogue & summary**. The completed total is 1 reservation, 2 copies and 60.00.
+4. To try cancellation, switch back to the customer, reserve 1 more copy and cancel that pending reservation. Available stock returns to 3.
+
+## Modules and team assignments
+
+| Module | Responsibilities | Requirements | Assigned owner |
+| --- | --- | --- | --- |
+| F1 | Maintain the catalogue, change listing status and receive stock | FR-01–02 | 张羽腾 |
+| F2 | Browse book details, search by title or author, filter by category and sort by price | FR-03 | 曾弈翔 |
+| F3 | Create and cancel reservations, confirm collection | FR-04–06 | 林浩楠 |
+| F4 | Query personal and staff reservations, filter by status and total completed collections | FR-07–09 | 谢直刚 |
+
+Each reservation covers one title and saves its unit price when booked. Only the customer who placed a pending reservation can cancel it. Taking a title off the shelf blocks new reservations and preserves existing ones. The completed figures use saved reservation prices and quantities.
+
+## Verification
+
+On 1 December 2026 all 10 automated tests passed. Separate Chrome runs exercised all four modules through the customer and staff screens. With 20 titles and up to 100 reservations, 11 measured actions took 33.1–327.0 ms on the test machine. The 100 reservations were still present after a normal restart. The review records how the tools executed each check. [Results and original evidence](docs/review-2026-12-01.md)
+
+To run the automated suite on Windows, use `.\.venv\Scripts\python.exe -m unittest discover -s tests -v`. On macOS or Linux, use `.venv/bin/python -m unittest discover -s tests -v`. The tests create temporary databases.
+
+## Course materials
+
+| Material | Where to find it |
+| --- | --- |
+| Task2 functional scope and acceptance criteria | [Requirements baseline](docs/requirements-baseline.md) |
+| Task3 models used in the report submitted on 8 November | [Final use-case, object, sequence and state diagrams](docs/task3-final/README.md) |
+| First presentation, delivered on 12 November | [Outline and four Chinese speaking scripts](docs/presentation-1/README.md) |
+| Weekly plans | [2–8 November](docs/week-2026-11-02.md) · [9–15 November](docs/week-2026-11-09.md) · [23–29 November](docs/week-2026-11-23.md) |
+| Dated development and review records | [Development history](docs/development-status.md) |
+
+The prototype, report and presentation materials were prepared with AI assistance.
 
 ## Source layout
 
-- `bookbridge/__init__.py`: request validation, role checks and JSON endpoints.
-- `bookbridge/db.py`, `schema.sql`, `seed.py`: SQLite transactions, schema and sample data.
-- `bookbridge/templates/index.html`, `static/`: browser interface.
-- `tests/test_acceptance.py`: isolated acceptance checks.
-- `run.py`: local-only server entry point.
-
-Task3 remains a separate requirements-analysis report. The software and its tests do not substitute for the required models and team contribution statement.
+- [run.py](run.py) starts the local server.
+- [bookbridge/](bookbridge/) contains the Flask application, SQLite schema, sample data and browser interface.
+- [tests/](tests/) contains the automated acceptance suite.
+- [docs/](docs/) contains requirements, models, presentation notes and verification records.
