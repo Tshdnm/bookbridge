@@ -1,0 +1,126 @@
+{% macro pager(scope) -%}
+<nav class="pager" id="{{ scope }}-pager" aria-label="书目分页" hidden>
+  <button class="button outline" id="{{ scope }}-prev" type="button">上一页</button>
+  <span id="{{ scope }}-page" aria-live="polite"></span>
+  <button class="button outline" id="{{ scope }}-next" type="button">下一页</button>
+</nav>
+{%- endmacro %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f35">
+  <title>BookBridge</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='store-1') }}">
+  <script defer src="{{ url_for('static', filename='app.js', v='store-1') }}"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至正文</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="BookBridge 首页"><span class="brand-mark" aria-hidden="true">B<span>↗</span></span><span>BookBridge<small>星星草书屋 · 下角总店</small></span></a>
+      {% if staff_view %}<button class="header-action" id="staff-logout" type="button">退出店长账号</button>{% endif %}
+    </div>
+  </header>
+  <main id="main" class="page-shell">
+    <div class="intro">
+      <div><h1>BookBridge</h1><p class="store-title">星星草书屋 · 广东省惠州市惠城区下角总店</p><p class="intro-copy">1998 年开业 · 惠城区下角中路 42 号</p></div>
+    </div>
+    <p class="store-notice"><strong>门店预约取书</strong><br>选书并填写取书称呼后，店员会核实库存并备书。请在本浏览器打开“我的预约”，看到“可到店取书”后再前往门店。</p>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <nav class="tabs" aria-label="站点导航">
+      <button type="button" id="tab-browse" class="tab active" aria-current="page" data-view="browse">选书</button>
+      <button type="button" id="tab-reservations" class="tab" data-view="reservations">{% if staff_view %}顾客预约{% else %}我的预约{% endif %}</button>
+      {% if staff_view %}<button type="button" id="tab-staff" class="tab" data-view="staff">书目与统计</button>{% endif %}
+    </nav>
+
+    <section id="view-browse" class="view" aria-labelledby="browse-heading">
+      <div class="section-heading"><div><h2 id="browse-heading">浏览书目</h2></div><p id="book-count" class="muted"></p></div>
+      <form id="search-form" class="search-panel" role="search">
+        <div class="field search-field"><label for="search-input">书名、作者或条码</label><div class="search-input-wrap"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="输入书名、作者或完整条码" maxlength="150"><button class="button primary" type="submit">搜索</button></div></div>
+        <div class="field"><label for="category-filter">分类</label><select id="category-filter"><option value="">全部分类</option></select></div>
+        <div class="field"><label for="sort-select">排序</label><select id="sort-select"><option value="title">按书名</option><option value="price_asc">价格从低到高</option><option value="price_desc">价格从高到低</option></select></div>
+      </form>
+      <div id="book-grid" class="book-grid" aria-live="polite"><p class="empty-state">正在加载书目…</p></div>
+      {{ pager("browse") }}
+    </section>
+
+    <section id="view-reservations" class="view" aria-labelledby="reservations-heading" hidden>
+      <div class="section-heading"><h2 id="reservations-heading">{% if staff_view %}顾客预约{% else %}我的预约{% endif %}</h2><div class="field compact"><label for="reservation-filter">预约状态</label><select id="reservation-filter"><option value="">全部状态</option><option value="Requested">待店员确认</option><option value="Ready">可到店取书</option><option value="Completed">已取书</option><option value="Unavailable">暂无法供货</option><option value="Cancelled">已取消</option></select></div></div>
+      <p class="section-copy">{% if staff_view %}备齐并留书后，将预约标记为可取。顾客到店时，核对预约编号并输入对方出示的六位取书码。{% else %}请用提交预约时的浏览器查看进度并保存预约编号。备书完成后，此处会显示六位取书码。清除网站数据或更换设备可能无法找回凭证。{% endif %}</p>
+      {% if staff_view %}
+      <form id="reservation-search-form" class="staff-search" role="search">
+        <label for="reservation-search">按预约编号或取书称呼查找</label>
+        <div class="search-input-wrap"><input id="reservation-search" type="search" maxlength="100" placeholder="输入编号或顾客填写的称呼"><button type="submit" class="button primary">查找</button></div>
+      </form>
+      {% endif %}
+      <div id="reservation-list" class="reservation-list" aria-live="polite"></div>
+    </section>
+
+    {% if staff_view %}
+    <section id="view-staff" class="view" aria-labelledby="staff-heading" hidden>
+      <div class="section-heading"><div><h2 id="staff-heading">书目与统计</h2></div><button type="button" class="button primary" id="add-book">添加图书</button></div>
+      <div class="summary-grid" aria-label="已取书预约统计"><div class="metric"><span>已取书预约</span><strong id="summary-count">—</strong></div><div class="metric"><span>已取书册数</span><strong id="summary-quantity">—</strong></div><div class="metric"><span>已取书总额</span><strong id="summary-amount">—</strong></div></div>
+      <p class="summary-note">金额按各笔已取书预约提交时的图书标价统计。</p>
+      <form id="staff-search-form" class="staff-search" role="search">
+        <label for="staff-search">查找管理书目</label>
+        <div class="search-input-wrap"><input id="staff-search" type="search" placeholder="书名、作者或完整条码" maxlength="150"><button type="submit" class="button primary">搜索</button></div>
+      </form>
+      <div class="table-container"><table><caption class="sr-only">馆藏书目，包括已下架图书</caption><thead><tr><th scope="col">书名</th><th scope="col">分类</th><th scope="col">标价</th><th scope="col">可用库存</th><th scope="col">上下架</th><th scope="col">操作</th></tr></thead><tbody id="catalogue-body"></tbody></table></div>
+      {{ pager("staff") }}
+    </section>
+    {% endif %}
+    <footer class="page-footer"><span>BookBridge <span aria-hidden="true">·</span> D2-Team7</span>{% if not staff_view %}<a href="/staff">店长登录</a>{% endif %}</footer>
+  </main>
+
+  <dialog id="book-dialog" aria-labelledby="book-dialog-title">
+    <div class="dialog-header"><p class="eyebrow">图书详情</p><button type="button" class="icon-button" data-close="book-dialog" aria-label="关闭图书详情">×</button></div>
+    <div id="book-dialog-content"></div>
+    <form id="reserve-form" class="dialog-form">
+      <div class="field"><label for="reserve-name">取书称呼（可用昵称）</label><input id="reserve-name" name="pickup_name" type="text" maxlength="40" placeholder="例如：小林" autocomplete="off" required></div>
+      <label for="reserve-quantity">预约册数</label><div class="quantity-row"><input id="reserve-quantity" name="quantity" type="number" min="1" step="1" value="1" required><p id="reserve-total" class="muted"></p></div>
+      <p class="store-notice">提交后请在本浏览器查看“我的预约”，等门店备齐再来取书。</p>
+      <div id="reserve-error" class="form-error" role="alert" hidden></div>
+      <button id="reserve-submit" class="button primary full-width" type="submit">提交预约</button>
+    </form>
+    <p id="reserve-unavailable" class="dialog-info" hidden></p>
+  </dialog>
+
+  {% if staff_view %}
+  <dialog id="edit-dialog" aria-labelledby="edit-heading">
+    <div class="dialog-header"><h2 id="edit-heading">添加图书</h2><button type="button" class="icon-button" data-close="edit-dialog" aria-label="关闭图书编辑">×</button></div>
+    <form id="book-form" class="dialog-form">
+      <div class="field"><label for="edit-title">书名</label><input id="edit-title" name="title" maxlength="200" required></div>
+      <div class="field"><label for="edit-author">作者（选填）</label><input id="edit-author" name="author" maxlength="150"></div>
+      <div class="field"><label for="edit-category">分类</label><input id="edit-category" name="category" maxlength="80" required></div>
+      <div class="form-columns"><div class="field"><label for="edit-price">标价（元）</label><input id="edit-price" name="price" type="number" min="0" step="0.01" required></div><div class="field" id="initial-stock-field"><label for="edit-stock">已核实的初始可用库存</label><input id="edit-stock" name="stock" type="number" min="0" step="1" value="0" required></div></div>
+      <label class="checkbox-label"><input id="edit-listed" name="listed" type="checkbox" checked> 上架供顾客预约</label>
+      <p id="edit-stock-note" class="small-note" hidden>实际收到图书后请用“增加库存”登记册数。下架后仍可查看已有预约。</p>
+      <div id="book-form-error" class="form-error" role="alert" hidden></div>
+      <button class="button primary full-width" id="book-save" type="submit">保存图书</button>
+    </form>
+  </dialog>
+
+  <dialog id="receipt-dialog" aria-labelledby="receipt-heading">
+    <div class="dialog-header"><h2 id="receipt-heading">增加库存</h2><button type="button" class="icon-button" data-close="receipt-dialog" aria-label="关闭库存表单">×</button></div>
+    <p id="receipt-title" class="receipt-title"></p>
+    <form id="receipt-form" class="dialog-form"><div class="field"><label for="receipt-quantity">增加册数</label><input id="receipt-quantity" type="number" min="1" step="1" required value="1"></div><p id="receipt-current" class="small-note"></p><div id="receipt-error" class="form-error" role="alert" hidden></div><button id="receipt-save" class="button primary full-width" type="submit">确认增加</button></form>
+  </dialog>
+  {% endif %}
+  <dialog id="confirmation-dialog" aria-labelledby="confirmation-heading" aria-describedby="confirmation-message">
+    <div class="dialog-header"><h2 id="confirmation-heading">确认操作</h2><button type="button" class="icon-button" data-close="confirmation-dialog" aria-label="保留原状并关闭">×</button></div>
+    <p id="confirmation-message" class="confirmation-message"></p>
+    <form method="dialog">
+      {% if staff_view %}
+      <div id="collection-code-field" class="field" hidden><label for="collection-code">顾客出示的六位取书码</label><input id="collection-code" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" spellcheck="false" disabled></div>
+      {% endif %}
+      <div class="confirmation-actions">
+      <button type="submit" class="button outline" value="keep" formnovalidate autofocus>返回</button>
+      <button type="submit" class="button primary" id="confirmation-submit" value="confirm">确认</button>
+      </div>
+    </form>
+  </dialog>
+  <noscript><p class="notice error">请启用 JavaScript 以浏览图书和提交预约。</p></noscript>
+</body>
+</html>

@@ -1,5 +1,9 @@
 # Development status
 
+## Store launch on 7 December 2026
+
+The Huizhou store opened online reservation requests for 1,000 catalogue entries. The team coordinator confirmed that all four modules passed manual acceptance. The [launch record](store-launch-2026-12-07.md) links the release source, automated checks and seven-day workflow test workbook.
+
 ## Update recorded on 1 December 2026
 
 The ten automated tests passed. Chrome checks covered all four modules, including conservation of stock during cancellation and collection, visibility of reservations to customers and staff, and persistence after restarting the application with 100 reservations. The [four-module review](review-2026-12-01.md) records the original team assignments, the execution method and the observed results, with links to the three evidence files.

@@ -1,8 +1,12 @@
 # BookBridge
 
+BookBridge opened for reservations at 星星草书屋下角总店 on 7 December 2026. Customers can request a title from the store catalogue and collect it after staff confirm it is ready. [Open the storefront](https://ceg6657.pythonanywhere.com/) · [Deployed source](bookbridge-store/) · [Launch, workflow tests and manual acceptance](docs/store-launch-2026-12-07.md)
+
+## Course prototype
+
 BookBridge helps customers find books at a local bookstore and reserve copies for in-store collection. Staff can receive stock, manage listings, confirm collections and see how many books customers have collected. D2-Team7 built this Flask and SQLite prototype for Software Engineering using fictional books and predefined customer and staff identities.
 
-## Run locally
+### Run the course prototype locally
 
 Use Python 3.9 or later. Download and extract the repository, or clone it with Git. From the folder containing `run.py`, run the commands for your system.
 

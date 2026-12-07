@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f35">
+  <title>店长登录 · BookBridge</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='store-1') }}">
+  <script defer src="{{ url_for('static', filename='staff-login.js', v='store-1') }}"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="BookBridge 首页"><span class="brand-mark" aria-hidden="true">B<span>↗</span></span>BookBridge</a>
+    </div>
+  </header>
+  <main class="login-card">
+    <h1>店长登录</h1>
+    <form id="staff-login" action="/staff" method="post" class="dialog-form">
+      <div class="field">
+        <label for="staff-username">用户名</label>
+        <input type="text" name="username" id="staff-username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      </div>
+      <div class="field">
+        <label for="staff-password">密码</label>
+        <input type="password" name="password" id="staff-password" autocomplete="current-password" required>
+      </div>
+      <p id="login-error" class="form-error" role="alert" hidden></p>
+      <button id="staff-submit" class="button primary" type="submit">登录</button>
+    </form>
+    <noscript><p>请启用 JavaScript 后登录。</p></noscript>
+    <a href="/">返回书目</a>
+  </main>
+</body>
+</html>
